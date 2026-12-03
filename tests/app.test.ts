@@ -119,3 +119,10 @@ test("older saves get the new fields", () => {
   assert.equal(c.report.format, "CHART")
   assert.equal(c.status, "draft")
 })
+
+test("a mark named like a call time isn't listed as treatment", () => {
+  const c = sampleCall(0)
+  const s = summarize(buildTimeline(c), c.patient)
+  assert.ok(!s.care.some((x) => x.label === "Patient contact"))
+  assert.ok(s.care.some((x) => x.label === "Cooling started"))
+})

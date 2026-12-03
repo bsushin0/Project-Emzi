@@ -292,7 +292,10 @@ export function summarize(events: TimelineEvent[], typed: Partial<Record<Patient
     heard,
     patient,
     vitals,
-    care: events.filter((e) => e.kind === "care" || e.kind === "marker").map((e) => ({ at: e.at, label: e.label })),
+    // A mark named like a call time (like "Patient contact") is a time, not a treatment.
+    care: events
+      .filter((e) => e.kind === "care" || (e.kind === "marker" && !MILESTONES.some((m) => m.label.toLowerCase() === e.label.trim().toLowerCase())))
+      .map((e) => ({ at: e.at, label: e.label })),
     milestones: events.filter((e) => e.kind === "milestone").map((e) => ({ at: e.at, label: e.label })),
     quotes: events.filter((e) => e.kind === "quote" && e.detail).map((e) => ({ at: e.at, text: e.detail!, speaker: e.speaker })),
   }

@@ -476,14 +476,14 @@ function ReportTab({ c, events, settings, set }: { c: Call; events: TimelineEven
             </select>
           </label>
           {field("destination", "Destination", "If transported")}
-          <label className="field">
-            <span>Format</span>
-            <div className="seg">
+          <div className="field">
+            <span id="format-label">Format</span>
+            <div className="seg" role="group" aria-labelledby="format-label">
               {(["CHART", "SOAP"] as const).map((f) => (
                 <button key={f} type="button" aria-pressed={r.format === f} onClick={() => set({ report: { ...r, format: f }, narrative: undefined })}>{f}</button>
               ))}
             </div>
-          </label>
+          </div>
         </div>
       </div>
 
