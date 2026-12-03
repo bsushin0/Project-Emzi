@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { buildTimeline, extractEvents, findVitals, summarize } from "../lib/extract.ts"
-import { SAMPLE_SEGMENTS, sampleSession } from "../lib/sample.ts"
+import { buildTimeline, extractEvents, findVitals, summarize } from "../mvp/lib/extract.ts"
+import { SAMPLE_SEGMENTS, sampleSession } from "../mvp/lib/sample.ts"
 
 const seg = (start: number, text: string) => ({ start, end: start + 5, text })
 
