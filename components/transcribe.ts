@@ -23,7 +23,7 @@ async function toMono16k(blob: Blob): Promise<{ audio: Float32Array; duration: n
 
 let worker: Worker | null = null
 
-export async function transcribe(blob: Blob, onProgress: (p: Progress) => void): Promise<{ segments: Segment[]; duration: number }> {
+export async function transcribe(blob: Blob, model: string, onProgress: (p: Progress) => void): Promise<{ segments: Segment[]; duration: number }> {
   onProgress({ stage: "decoding" })
   const { audio, duration } = await toMono16k(blob)
   worker ??= new Worker(new URL("./transcribe.worker.ts", import.meta.url), { type: "module" })
@@ -50,8 +50,7 @@ export async function transcribe(blob: Blob, onProgress: (p: Progress) => void):
         reject(new Error(m.message))
       }
     }
-    // Copy so the buffer can be handed to the worker without touching the decoded audio.
     const copy = new Float32Array(audio)
-    w.postMessage({ audio: copy }, [copy.buffer])
+    w.postMessage({ audio: copy, model }, [copy.buffer])
   })
 }
