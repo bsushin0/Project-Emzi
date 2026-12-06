@@ -1,0 +1,26 @@
+# XcodeGen spec. Run `xcodegen generate` in this folder to make Emzi.xcodeproj.
+name: Emzi
+options:
+  bundleIdPrefix: com.sushinbandha
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Emzi:
+    type: application
+    platform: iOS
+    sources: [Emzi]
+    info:
+      path: Emzi/Info.plist
+      properties:
+        CFBundleDisplayName: Emzi
+        NSMicrophoneUsageDescription: "Emzi records the call so it can build the timeline. The recording stays on this phone."
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sushinbandha.emzi
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.10"
+    # On-device speech to text is still to be picked (see docs/mobile-proposal.md). WhisperKit or
+    # whisper.cpp would be added here as a Swift package.

@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { buildTimeline, clockAt, flagged, offset, summarize, timelineText, vitalsText } from "@/lib/extract"
-import { loadAudio } from "@/lib/audio-store"
-import type { EventKind, PatientField, Session } from "@/lib/types"
+import { buildTimeline, clockAt, flagged, offset, summarize, timelineText, vitalsText } from "@/mvp/lib/extract"
+import { loadAudio } from "@/mvp/lib/audio-store"
+import type { EventKind, PatientField, Session } from "@/mvp/lib/types"
 
 type Props = { session: Session; onChange: (s: Session) => void; onBack: () => void; onDelete: () => void }
 
